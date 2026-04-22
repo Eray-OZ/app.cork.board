@@ -39,11 +39,13 @@ function getRandomPosition() {
 function Note({ note, onUpdate, onDelete }) {
   const [isDragging, setIsDragging] = useState(false)
   const [isResizing, setIsResizing] = useState(false)
+  const [isRotating, setIsRotating] = useState(false)
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, noteX: 0, noteY: 0 })
   const resizeStartRef = useRef({ mouseX: 0, mouseY: 0, width: 0, height: 0 })
+  const rotateStartRef = useRef({ mouseX: 0, mouseY: 0, rotation: 0 })
 
   const handleMouseDown = (e) => {
-    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.closest('.note-delete') || e.target.closest('.color-picker') || e.target.closest('.note-favorite') || e.target.closest('.note-resize')) return
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.closest('.note-delete') || e.target.closest('.color-picker') || e.target.closest('.note-favorite') || e.target.closest('.note-resize') || e.target.closest('.note-rotate') || e.target.closest('.note-attachment')) return
     e.preventDefault()
     e.stopPropagation()
     setIsDragging(true)
@@ -69,8 +71,28 @@ function Note({ note, onUpdate, onDelete }) {
     }
   }
 
+  const handleRotateMouseDown = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setIsRotating(true)
+    document.body.classList.add('dragging')
+    const noteEl = document.getElementById(`note-${note.id}`)
+    if (noteEl) {
+      const rect = noteEl.getBoundingClientRect()
+      const centerX = rect.left + rect.width / 2
+      const centerY = rect.top + rect.height / 2
+      const startAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * (180 / Math.PI) + 90
+      rotateStartRef.current = {
+        mouseX: e.clientX,
+        mouseY: e.clientY,
+        startAngle: startAngle,
+        initialRotation: note.rotation || 0
+      }
+    }
+  }
+
   useEffect(() => {
-    if (!isDragging && !isResizing) return
+    if (!isDragging && !isResizing && !isRotating) return
 
     const handleMouseMove = (e) => {
       if (isDragging) {
@@ -85,12 +107,24 @@ function Note({ note, onUpdate, onDelete }) {
         const newWidth = Math.max(150, resizeStartRef.current.width + deltaX)
         const newHeight = Math.max(100, resizeStartRef.current.height + deltaY)
         onUpdate(note.id, { width: newWidth, height: newHeight })
+      } else if (isRotating) {
+        const noteEl = document.getElementById(`note-${note.id}`)
+        if (noteEl) {
+          const rect = noteEl.getBoundingClientRect()
+          const centerX = rect.left + rect.width / 2
+          const centerY = rect.top + rect.height / 2
+          const currentAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * (180 / Math.PI) + 90
+          const deltaAngle = currentAngle - rotateStartRef.current.startAngle
+          const newRotation = rotateStartRef.current.initialRotation + deltaAngle
+          onUpdate(note.id, { rotation: newRotation })
+        }
       }
     }
 
     const handleMouseUp = () => {
       setIsDragging(false)
       setIsResizing(false)
+      setIsRotating(false)
       document.body.classList.remove('dragging')
     }
 
@@ -101,7 +135,7 @@ function Note({ note, onUpdate, onDelete }) {
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('mouseup', handleMouseUp)
     }
-  }, [isDragging, isResizing, note.id, onUpdate])
+  }, [isDragging, isResizing, isRotating, note.id, onUpdate])
 
   const handleTitleChange = (e) => {
     onUpdate(note.id, { title: e.target.value })
@@ -127,29 +161,40 @@ function Note({ note, onUpdate, onDelete }) {
 
   return (
     <div
-      className={`note ${getColorClass()} ${isDragging ? 'dragging' : ''}`}
+      id={`note-${note.id}`}
+      className={`note ${getColorClass()} ${isDragging ? 'dragging' : ''} attachment-${note.attachment || 'pin'}`}
       style={{ 
         left: note.x, 
         top: note.y,
         width: note.width || 200,
-        minHeight: note.height || 150
+        minHeight: note.height || 150,
+        transform: `rotate(${note.rotation || 0}deg)`
       }}
       onMouseDown={handleMouseDown}
     >
+      {(note.attachment === 'pin') && (
+        <div className="note-pin" />
+      )}
+      {(note.attachment === 'tape') && (
+        <div className="note-tape" />
+      )}
+      <button
+        className={`note-favorite ${note.favorite ? 'active' : ''}`}
+        onClick={toggleFavorite}
+        title={note.favorite ? 'Remove from favorites' : 'Add to favorites'}
+      >
+        <svg viewBox="0 0 24 24" className="heart-icon">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
       <div className="note-header">
         <input
           type="text"
           className="note-title"
           value={note.title || ''}
           onChange={handleTitleChange}
+          placeholder="Title..."
         />
-        <button
-          className={`note-favorite ${note.favorite ? 'active' : ''}`}
-          onClick={toggleFavorite}
-          title={note.favorite ? 'Remove from favorites' : 'Add to favorites'}
-        >
-          {note.favorite ? '⭐' : '☆'}
-        </button>
       </div>
       <textarea
         className="note-text"
@@ -181,6 +226,7 @@ function Note({ note, onUpdate, onDelete }) {
         ))}
       </div>
       <div className="note-resize" onMouseDown={handleResizeMouseDown} />
+      <div className="note-rotate" onMouseDown={handleRotateMouseDown}>⟲</div>
     </div>
   )
 }
@@ -354,6 +400,8 @@ function Layout() {
   const addNote = () => {
     if (!categoryId) return
     const pos = getRandomPosition()
+    const attachmentTypes = ['pin', 'tape']
+    const randomAttachment = attachmentTypes[Math.floor(Math.random() * attachmentTypes.length)]
     const newNote = {
       id: generateId(),
       title: '',
@@ -364,7 +412,9 @@ function Layout() {
       height: 150,
       color: '#fdfd96',
       category: categoryId,
-      favorite: false
+      favorite: false,
+      rotation: 0,
+      attachment: randomAttachment
     }
     saveNotes([...notes, newNote])
   }
