@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cork-texture {
+            background-color: #d2b48c;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(139, 69, 19, 0.15) 1px, transparent 0),
+                radial-gradient(circle at 5px 10px, rgba(139, 69, 19, 0.1) 1px, transparent 0);
+            background-size: 12px 12px, 20px 20px;
+        }
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .pin-shadow {
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .note-curl {
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1), 0 10px 20px -10px rgba(0,0,0,0.3);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#1d1d00",
+                    "background": "#fdf9f1",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#baeafa",
+                    "outline": "#797867",
+                    "primary-container": "#fdfd96",
+                    "secondary": "#874f4c",
+                    "surface-dim": "#dddad2",
+                    "inverse-on-surface": "#f4f0e8",
+                    "tertiary": "#356572",
+                    "on-tertiary-fixed-variant": "#1a4d5a",
+                    "surface-container-low": "#f7f3eb",
+                    "inverse-primary": "#cbcb6a",
+                    "surface-container": "#f1ede5",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#360e0d",
+                    "surface": "#fdf9f1",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#ffb7b2",
+                    "tertiary-fixed-dim": "#9ecede",
+                    "on-tertiary-fixed": "#001f27",
+                    "on-surface-variant": "#484739",
+                    "tertiary-container": "#edfaff",
+                    "primary-fixed": "#e8e883",
+                    "on-surface": "#1c1c17",
+                    "surface-tint": "#616207",
+                    "outline-variant": "#cac7b4",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e6e2da",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#616207",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#6b3836",
+                    "on-background": "#1c1c17",
+                    "on-tertiary-container": "#497886",
+                    "inverse-surface": "#31302b",
+                    "surface-variant": "#e6e2da",
+                    "on-primary-fixed-variant": "#494900",
+                    "secondary-fixed-dim": "#fcb4b0",
+                    "surface-container-high": "#ece8e0",
+                    "primary-fixed-dim": "#cbcb6a",
+                    "on-primary-container": "#74751d",
+                    "surface-bright": "#fdf9f1",
+                    "on-secondary-container": "#7b4542",
+                    "secondary-fixed": "#ffdad7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "note-padding": "24px",
+                    "margin-safe": "40px",
+                    "base": "8px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["BeVietnamPro"],
+                    "note-handwritten": ["BeVietnamPro"],
+                    "headline-md": ["Epilogue"],
+                    "body-sm": ["BeVietnamPro"],
+                    "display-lg": ["Epilogue"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "note-handwritten": ["20px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 py-3 bg-stone-100 dark:bg-stone-900 shadow-sm border-b-4 border-stone-200 dark:border-stone-800">
+<div class="flex items-center gap-6">
+<span class="text-2xl font-black text-amber-950 dark:text-amber-50 italic">PinBoard</span>
+<nav class="hidden md:flex gap-6 font-serif text-lg tracking-tight uppercase">
+<a class="text-amber-900 dark:text-amber-200 font-bold underline decoration-wavy decoration-amber-500 transition-transform hover:rotate-1" href="#">All Notes</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-amber-800 transition-transform hover:rotate-1" href="#">Recent</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-amber-800 transition-transform hover:rotate-1" href="#">Favorites</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-amber-800 transition-transform hover:rotate-1" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-stone-200/50 dark:bg-stone-800/50 border-none rounded-full px-4 py-1 text-sm focus:ring-2 focus:ring-amber-500" placeholder="Ara..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-amber-900 dark:text-amber-100 hover:bg-amber-100/50 dark:hover:bg-amber-900/30 hover:rotate-1 transition-transform p-2 rounded-full" data-icon="push_pin">push_pin</button>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] flex flex-col pt-4 bg-stone-50/80 dark:bg-stone-950/80 backdrop-blur-sm w-64 border-r-2 border-stone-200 dark:border-stone-800 shadow-xl z-40">
+<div class="px-6 py-4 border-b border-stone-200 dark:border-stone-800">
+<h2 class="text-xl font-bold text-stone-800 dark:text-stone-200">Categories</h2>
+<p class="text-stone-500 text-xs">Filter by tape</p>
+</div>
+<nav class="flex-1 divide-y divide-stone-200 dark:divide-stone-800 py-2">
+<a class="bg-yellow-200 dark:bg-yellow-900/40 text-amber-900 dark:text-yellow-100 shadow-[2px_2px_0px_rgba(0,0,0,0.1)] -rotate-1 mx-2 my-1 px-4 py-2 flex items-center gap-3 font-sans font-medium text-sm transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span>Work</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans font-medium text-sm transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Personal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans font-medium text-sm transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Grocery</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans font-medium text-sm transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span>Ideas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 font-sans font-medium text-sm transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="flight">flight</span>
+<span>Travel</span>
+</a>
+</nav>
+</aside>
+<!-- Main Canvas (The Cork Board) -->
+<main class="flex-1 ml-64 min-h-[calc(100vh-4rem)] cork-texture p-gutter relative overflow-hidden">
+<div class="max-w-7xl mx-auto h-full">
+<!-- Header Title -->
+<div class="mb-12 rotate-[-0.5deg]">
+<h1 class="font-display-lg text-display-lg text-amber-950/80 drop-shadow-sm">Fikir Panom</h1>
+<div class="h-1 w-32 bg-secondary/30 mt-2"></div>
+</div>
+<!-- Notes Grid (Masonry-like) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter items-start">
+<!-- Note: Sarı (Pinli) -->
+<div class="relative group rotate-[1.2deg] transition-all hover:rotate-0 hover:scale-105 z-10">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
+<div class="w-4 h-4 rounded-full bg-red-600 pin-shadow border-2 border-red-800"></div>
+</div>
+<div class="bg-[#fef08a] paper-texture p-note-padding aspect-square note-curl flex flex-col">
+<div class="flex-1 font-note-handwritten text-note-handwritten text-amber-900">
+                                Marketten süt, ekmek ve taze meyve almayı unutma! 🍎
+                            </div>
+<div class="mt-4 flex justify-between items-center">
+<span class="bg-amber-400/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border-b border-amber-500/50">Market</span>
+<span class="text-[10px] text-amber-800/60 font-mono">14:20</span>
+</div>
+</div>
+</div>
+<!-- Note: Pembe -->
+<div class="relative group rotate-[-1.5deg] transition-all hover:rotate-0 hover:scale-105 z-10 mt-8">
+<div class="absolute top-2 left-2 z-20 opacity-40">
+<div class="w-16 h-6 bg-rose-300/60 rotate-[-45deg] shadow-sm"></div>
+</div>
+<div class="bg-[#fbcfe8] paper-texture p-note-padding aspect-[4/3] note-curl flex flex-col">
+<div class="flex-1 font-note-handwritten text-note-handwritten text-rose-900">
+                                Yeni mobil uygulama arayüzü için renk paleti araştırması yap. Pastel tonlar mı? 🎨
+                            </div>
+<div class="mt-2 text-[10px] text-rose-800/60 font-mono text-right">Dün</div>
+</div>
+</div>
+<!-- Note: Mavi -->
+<div class="relative group rotate-[0.8deg] transition-all hover:rotate-0 hover:scale-105 z-10">
+<div class="absolute -top-2 right-4 z-20">
+<div class="w-4 h-4 rounded-full bg-blue-600 pin-shadow border-2 border-blue-800"></div>
+</div>
+<div class="bg-[#bfdbfe] paper-texture p-note-padding aspect-square note-curl flex flex-col">
+<div class="flex-1 font-note-handwritten text-note-handwritten text-blue-900">
+                                🗓️ Haftalık toplantı:
+                                - Bütçe raporu
+                                - Ekip hedefleri
+                                - Yeni ofis düzeni
+                            </div>
+<div class="mt-4">
+<span class="bg-blue-400/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border-b border-blue-500/50">İş</span>
+</div>
+</div>
+</div>
+<!-- Note: Yeşil -->
+<div class="relative group rotate-[-2.1deg] transition-all hover:rotate-0 hover:scale-105 z-10 mt-4">
+<div class="bg-[#bbf7d0] paper-texture p-note-padding aspect-square note-curl flex flex-col">
+<div class="flex-1 font-note-handwritten text-note-handwritten text-emerald-900">
+                                Sabah yürüyüşü: 5km.
+                                Daha fazla su iç! 💧
+                                Kitap oku: 20 sayfa.
+                            </div>
+<div class="mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-bold uppercase">Kişisel</span>
+</div>
+</div>
+</div>
+<!-- Note: Büyük Sarı -->
+<div class="relative group rotate-[1.5deg] transition-all hover:rotate-0 hover:scale-105 z-10 col-span-1 md:col-span-2 mt-4">
+<div class="absolute -top-3 left-1/4 z-20">
+<div class="w-4 h-4 rounded-full bg-yellow-600 pin-shadow border-2 border-yellow-800"></div>
+</div>
+<div class="bg-[#fef08a] paper-texture p-note-padding min-h-[200px] note-curl flex flex-col">
+<h3 class="font-headline-md text-headline-md text-amber-950 mb-2 border-b-2 border-amber-400/40 pb-1 uppercase italic">Proje Notları</h3>
+<div class="flex-1 font-note-handwritten text-note-handwritten text-amber-900 grid grid-cols-2 gap-4">
+<div>
+                                    - React entegrasyonu<br/>
+                                    - Tailwind yapılandırması<br/>
+                                    - API testleri
+                                </div>
+<div class="opacity-70">
+                                    "Basitlik en karmaşık halidir." - Leonardo da Vinci
+                                </div>
+</div>
+</div>
+</div>
+<!-- Note: Küçük Turuncu -->
+<div class="relative group rotate-[-3deg] transition-all hover:rotate-0 hover:scale-105 z-10">
+<div class="absolute top-0 right-0 z-20 opacity-60">
+<div class="w-12 h-5 bg-stone-400/40 rotate-[30deg]"></div>
+</div>
+<div class="bg-[#fed7aa] paper-texture p-6 aspect-square note-curl flex items-center justify-center text-center">
+<div class="font-note-handwritten text-note-handwritten text-orange-900">
+                                Kediyi veterinere götür! 🐱 17:00
+                            </div>
+</div>
+</div>
+<!-- Note: Açık Mavi -->
+<div class="relative group rotate-[2deg] transition-all hover:rotate-0 hover:scale-105 z-10 mt-6">
+<div class="bg-[#d1fae5] paper-texture p-note-padding aspect-[3/4] note-curl flex flex-col">
+<div class="flex-1 font-note-handwritten text-note-handwritten text-emerald-900">
+                                Tatil Planı:
+                                - Biletleri kontrol et
+                                - Valiz hazırlığı
+                                - Otel rezervasyonu
+                            </div>
+<span class="mt-4 bg-emerald-300/40 self-start px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest border-b border-emerald-500/50">Seyahat</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-12 right-12 flex items-center gap-3 bg-secondary text-on-secondary px-8 py-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all group z-50 border-4 border-white/20">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform" data-icon="add">add</span>
+<span class="font-headline-md text-headline-md tracking-tight uppercase">Yeni Not Ekle</span>
+</button>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto flex flex-col items-center gap-2 bg-stone-200/50 dark:bg-stone-950/50 py-4 border-t border-stone-300 dark:border-stone-800 z-50">
+<div class="flex gap-8">
+<a class="font-mono text-xs text-stone-500 hover:underline" href="#">Terms</a>
+<a class="font-mono text-xs text-stone-500 hover:underline" href="#">Privacy</a>
+<a class="font-mono text-xs text-stone-500 hover:underline" href="#">Feedback</a>
+</div>
+<p class="font-mono text-xs text-stone-600 dark:text-stone-400">© 2024 Tactile Pinboard. Crafted for messy creativity.</p>
+</footer>
+</body></html>
