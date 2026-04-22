@@ -86,10 +86,10 @@ body.dragging * {
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  height: 64px;
-  background: linear-gradient(180deg, #f5f0e6 0%, #e8dfd0 100%);
-  border-bottom: 3px solid #8B7355;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: 56px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0ddd5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   z-index: 200;
   position: relative;
 }
@@ -97,61 +97,58 @@ body.dragging * {
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 160px;
 }
 
 .brand-icon {
-  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  color: #5D4637;
 }
 
 .brand-text {
   font-family: 'Epilogue', sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--on-surface);
+  color: #4a3728;
   letter-spacing: -0.02em;
 }
 
 .navbar-categories {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-category {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  background: var(--surface-container-low);
-  border: 2px solid transparent;
-  border-radius: 9999px;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
   text-decoration: none;
-  color: var(--on-surface-variant);
+  color: #6B5344;
   font-weight: 500;
-  font-size: 14px;
-  transition: all 0.2s ease;
+  font-size: 13px;
+  transition: all 0.15s ease;
 }
 
 .nav-category:hover {
-  background: var(--surface-container);
-  color: var(--on-surface);
+  background: #f5f0e6;
+  color: #4a3728;
 }
 
 .nav-category.active {
-  background: var(--primary-container);
-  border-color: var(--primary);
-  color: var(--on-primary-container);
+  background: #5D4637;
+  color: #ffffff;
   font-weight: 600;
 }
 
-.nav-icon {
-  font-size: 18px;
-}
-
 .nav-label {
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .nav-category-wrapper {
@@ -160,29 +157,22 @@ body.dragging * {
   align-items: center;
 }
 
-.nav-category-wrapper .nav-category {
-  padding-right: 28px;
-}
-
 .category-delete {
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
-  background: rgba(0, 0, 0, 0.2);
+  width: 16px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.15);
   border: none;
   border-radius: 50%;
-  color: #4a3728;
-  font-size: 14px;
+  color: #6B5344;
+  font-size: 12px;
   line-height: 1;
   cursor: pointer;
-  opacity: 0;
-  transition: all 0.2s ease;
+  margin-left: 4px;
+  transition: all 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0;
 }
 
 .nav-category-wrapper:hover .category-delete {
@@ -198,19 +188,18 @@ body.dragging * {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   background: transparent;
-  border: 2px dashed #8B7355;
-  border-radius: 9999px;
+  border: none;
+  border-radius: 6px;
   color: #8B7355;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .add-category-btn:hover {
-  background: rgba(139, 115, 85, 0.1);
-  border-color: #5D4637;
+  background: #f5f0e6;
   color: #5D4637;
 }
 
@@ -229,28 +218,24 @@ body.dragging * {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(180deg, #5D4637 0%, #4a3728 100%);
+  width: 36px;
+  height: 36px;
+  background: #5D4637;
   border: none;
-  border-radius: 50%;
-  color: #f5f0e6;
+  border-radius: 8px;
+  color: #ffffff;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.15s ease;
 }
 
 .add-note-nav-btn:hover {
-  background: linear-gradient(180deg, #6B5344 0%, #5D4637 100%);
-  transform: scale(1.1);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  background: #4a3728;
+  transform: scale(1.05);
 }
 
 .add-note-nav-btn svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 .main-content {
@@ -729,11 +714,9 @@ body.dragging * {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 

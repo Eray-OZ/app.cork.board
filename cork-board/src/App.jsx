@@ -9,11 +9,9 @@ const COLORS = {
   green: '#b2f2bb'
 }
 
-const CATEGORY_ICONS = ['📌', '💼', '🔒', '💡', '🎯', '⭐', '🔥', '📝', '💻', '🎨', '📚', '🏠', '✈️', '💰', '❤️', '🌟']
-
 const DEFAULT_CATEGORIES = [
-  { id: 'general', name: 'General', icon: '📌' },
-  { id: 'favorites', name: 'Favorites', icon: '⭐' }
+  { id: 'general', name: 'General' },
+  { id: 'favorites', name: 'Favorites' }
 ]
 
 const STORAGE_KEY_NOTES = 'cork-board-notes'
@@ -261,12 +259,10 @@ function Board({ category, notes, onUpdateNote, onDeleteNote }) {
 
 function CategoryModal({ isOpen, onClose, onAdd }) {
   const [name, setName] = useState('')
-  const [icon, setIcon] = useState('📌')
 
   useEffect(() => {
     if (isOpen) {
       setName('')
-      setIcon('📌')
     }
   }, [isOpen])
 
@@ -275,7 +271,7 @@ function CategoryModal({ isOpen, onClose, onAdd }) {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (name.trim()) {
-      onAdd({ name: name.trim(), icon })
+      onAdd({ name: name.trim() })
       onClose()
     }
   }
@@ -292,21 +288,6 @@ function CategoryModal({ isOpen, onClose, onAdd }) {
             onChange={e => setName(e.target.value)}
             autoFocus
           />
-          <div className="icon-picker">
-            <label>Select Icon:</label>
-            <div className="icon-grid">
-              {CATEGORY_ICONS.map(ico => (
-                <button
-                  key={ico}
-                  type="button"
-                  className={`icon-option ${icon === ico ? 'selected' : ''}`}
-                  onClick={() => setIcon(ico)}
-                >
-                  {ico}
-                </button>
-              ))}
-            </div>
-          </div>
           <div className="modal-actions">
             <button type="button" className="btn-cancel" onClick={onClose}>Cancel</button>
             <button type="submit" className="btn-add">Add</button>
@@ -447,7 +428,10 @@ function Layout() {
     <div className="app-wrapper">
       <nav className="navbar">
         <div className="navbar-brand">
-          <span className="brand-icon">📋</span>
+          <svg viewBox="0 0 24 24" className="brand-icon">
+            <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="2"/>
+            <path d="M9 12h6M12 9v6" stroke="currentColor" strokeWidth="2"/>
+          </svg>
           <span className="brand-text">Cork Board</span>
         </div>
         <div className="navbar-categories">
@@ -457,7 +441,6 @@ function Layout() {
                 to={`/board/${cat.id}`}
                 className={({ isActive }) => `nav-category ${isActive ? 'active' : ''}`}
               >
-                <span className="nav-icon">{cat.icon}</span>
                 <span className="nav-label">{cat.name}</span>
               </NavLink>
               {!isDefaultCategory(cat.id) && (
